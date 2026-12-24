@@ -28,6 +28,15 @@ type NetworkResponse = { data: Array<{
   observedAt: string | null;
 }> };
 
+export type AvailableInfluencer = {
+  id: string;
+  displayName: string;
+  instagramUrl: string | null;
+  tiktokUrl: string | null;
+};
+
+type AvailableInfluencersResponse = { data: AvailableInfluencer[] };
+
 export async function getPublicNetworkPartners() {
   if (!environment.apiBaseUrl) throw new Error('VITE_API_BASE_URL belum dikonfigurasi.');
   const response = await fetch(`${environment.apiBaseUrl.replace(/\/$/, '')}/network?limit=100&page=1`, { credentials: 'include' });
@@ -46,4 +55,12 @@ export async function getPublicNetworkPartners() {
     metric_value: partner.metricValue,
     observed_at: partner.observedAt,
   } satisfies PublicNetworkPartner));
+}
+
+export async function getAvailableInfluencers() {
+  if (!environment.apiBaseUrl) throw new Error('VITE_API_BASE_URL belum dikonfigurasi.');
+  const response = await fetch(`${environment.apiBaseUrl.replace(/\/$/, '')}/network/available-influencers`, { credentials: 'include' });
+  if (!response.ok) throw new Error(`Available influencer API gagal (${response.status}).`);
+  const payload = await response.json() as AvailableInfluencersResponse;
+  return payload.data;
 }

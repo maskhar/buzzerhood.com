@@ -97,6 +97,7 @@ Invitation and membership mutation endpoints are marked later until lifecycle/pr
 - `POST /admin/public-partner-applications/:applicationId/reject` — terminal review with optional note.
 - Archive approved applications suspends active Partner membership without deleting history. Restore checks active email/WhatsApp conflicts and returns `409 PARTNER_APPLICATION_RESTORE_CONFLICT` when blocked.
 - `GET /network?search=&platform=&tier=&cursor=&limit=` — public safe projection only.
+- `GET /network/available-influencers` — public read-only list of available influencer profiles (`id`, `displayName`, `instagramUrl`, `tiktokUrl`); excludes rows needing review, contacts, rates, and source references. This route does not create a booking.
 - `GET /network/:partnerId` — public partner detail; excludes rates, claims, memberships, legal/private data, and source payload.
 - `POST /partner-applications` — authenticated; explicit partner kind/profile fields; creates invited ownership pending internal review.
 - `POST /partner-claims` — authenticated `{partnerId,evidence}`; conflict-safe.
@@ -167,13 +168,14 @@ B2 implements the following resource-oriented routes. All routes except `GET /ne
 - `GET /me/workspaces`
 - `GET|POST /organizations`, `GET|PATCH /organizations/:organizationId`, `GET /organizations/:organizationId/members`
 - `GET /network` with validated `search`, `platform`, `tier`, `niche`, `page`, and bounded `limit`
+- `GET /network/available-influencers` — safe profile projection where availability status is `available`; no booking mutation
 - `POST /partner-applications`, `GET /me/partner-applications`
 - `POST /partner-claims`, `GET /me/partner-claims`
 - `GET /me/partners`, `GET|PATCH /partners/:partnerId`
 - Partner-scoped platform CRUD, metric history read, and rate list/create/update/deactivate routes
 - Admin Partner list/detail, application list, claim list, and explicit approve/reject routes
 
-Cross-tenant resources use an IDOR-safe `404`. The public Network DTO is sourced only from `buzzerhood.public_network_partners`; it excludes contacts, rates, memberships, evidence, reviews, provenance, user IDs, and authentication data. Metrics are read-only in B2 because the current architecture has no approved Partner manual-snapshot command.
+Cross-tenant resources use an IDOR-safe `404`. `GET /network` reads only `buzzerhood.public_network_partners`. `GET /network/available-influencers` reads only the available rows from `buzzerhood.influencer_booking_directory`. Both return explicit public-safe DTOs and exclude contacts, rates, memberships, evidence, reviews, source references, user IDs, and authentication data. The availability directory is not a Partner approval or booking transaction. Metrics are read-only in B2 because the current architecture has no approved Partner manual-snapshot command.
 
 ## Implemented B3 contract
 

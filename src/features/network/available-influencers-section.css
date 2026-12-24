@@ -1,0 +1,6 @@
+.available-influencers-heading{max-width:760px;margin-bottom:28px}
+.available-influencers-heading h2{font-family:'Big Shoulders Display',sans-serif;font-size:clamp(2rem,3.1vw,3.35rem);line-height:.94;text-transform:uppercase}
+.available-influencers-table{min-width:620px}
+.available-influencer-profile{color:var(--orange-2);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.available-influencer-profile:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+.available-influencer-status{display:inline-flex!important;margin:0!important;padding:5px 9px;border:1px solid rgba(111,207,151,.35);border-radius:999px;background:rgba(111,207,151,.08);color:var(--good)!important;font-size:.75rem!important;font-weight:800;white-space:nowrap}

@@ -58,6 +58,13 @@ describe('B2 workspace, organization and Partner APIs',()=>{
   const first=body.data[0]!;expect((await app.inject({method:'GET',url:`/api/v1/network?platform=${encodeURIComponent(String(first.platform))}&tier=${encodeURIComponent(String(first.tier))}&limit=2`})).statusCode).toBe(200);
   expect((await app.inject({method:'GET',url:'/api/v1/network?limit=1000'})).statusCode).toBe(422);
  });
+ it('lists only unique available influencer profiles without private import fields',async()=>{
+  const response=await app.inject({method:'GET',url:'/api/v1/network/available-influencers'});expect(response.statusCode).toBe(200);
+  const rows=response.json<{data:Array<Record<string,unknown>>}>().data;expect(rows).toHaveLength(146);
+  expect(Object.keys(rows[0]!).sort()).toEqual(['displayName','id','instagramUrl','tiktokUrl']);
+  expect(rows.every(row=>typeof row.displayName==='string'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.displayName)&&(typeof row.instagramUrl==='string'||typeof row.tiktokUrl==='string'))).toBe(true);
+  const fields=Object.keys(rows[0]!).map(field=>field.toLowerCase());for(const forbidden of ['source_ref','availability_status','rate','email','whatsapp'])expect(fields).not.toContain(forbidden);
+ });
  it('keeps claims pending, rejects conflicts, and permits only reviewer approval',async()=>{
   const publicMatch=await app.inject({method:'GET',url:`/api/v1/network?search=${encodeURIComponent(claimableName)}&limit=10`});expect(publicMatch.body).toContain(claimable);
   const claim=await app.inject({method:'POST',url:'/api/v1/partner-claims',headers:auth(claimantA),payload:{partnerId:claimable,evidence:'Verified ownership evidence for disposable testing.'}});expect(claim.statusCode).toBe(201);const claimId=claim.json<{id:string}>().id;

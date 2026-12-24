@@ -24,9 +24,9 @@ Setiap perubahan penting tercatat. Revisi konten selalu membuat versi baru, tida
 
 ## Ruang Lingkup MVP
 
-- Situs publik setara sumber: hero, tim delapan peran, komposisi jaringan, tujuh layanan, lima paket, database preview, CTA/kontak.
+- Situs publik setara sumber: hero, tim delapan peran, komposisi jaringan, tujuh layanan, lima paket, database preview, direktori influencer siap booking, CTA/kontak.
 - Auth, profil, organisasi, membership, dan RBAC.
-- Partner network, akun platform, metrik dengan jenis dan periode, verifikasi, rate private.
+- Partner network, akun platform, metrik dengan jenis dan periode, verifikasi, direktori availability booking terpisah, rate private.
 - Campaign, assignment, deliverable, review konten, publikasi, metrik, report.
 - Quotation, invoice, payment/payout state manual dan auditable.
 

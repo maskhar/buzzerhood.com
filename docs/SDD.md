@@ -8,7 +8,7 @@ Frontend Vite React berkomunikasi hanya dengan Buzzerhood Backend API. Backend m
 
 ## Batas Domain
 
-`auth`: bootstrap session/profil. `organizations`: tenant/RBAC. `partners`: profil, akun platform, metrik, rate. `campaigns`: brief, assignment, deliverable. `deliverables`: submission/review berversi. `publications`: bukti/metrik. `reports`: agregasi/export. `billing`: quotation/invoice/payment/payout. `admin`: verifikasi/audit.
+`auth`: bootstrap session/profil. `organizations`: tenant/RBAC. `partners`: profil, akun platform, metrik, rate. `network`: public network projection dan direktori influencer dengan availability booking eksplisit, terpisah dari verifikasi Partner. `campaigns`: brief, assignment, deliverable. `deliverables`: submission/review berversi. `publications`: bukti/metrik. `reports`: agregasi/export. `billing`: quotation/invoice/payment/payout. `admin`: verifikasi/audit.
 
 ## State Model
 
@@ -21,4 +21,4 @@ Transisi divalidasi oleh Backend API, RLS defense-in-depth, dan fungsi SQL terko
 
 ## Paritas Publik
 
-Sumber memiliki navigasi anchor, hero CTA, render dinamis team/product/package, ticker metrik, pencarian jaringan, filter tier/platform, batas tabel 60 row, reveal-on-scroll, breakpoint responsif sekitar 640/820/900px, dan reduced-motion. Migrasi harus menjaga perilaku ini sebelum redesign.
+Sumber memiliki navigasi anchor, hero CTA, render dinamis team/product/package, ticker metrik, pencarian jaringan, filter tier/platform, batas tabel 60 row, reveal-on-scroll, breakpoint responsif sekitar 640/820/900px, dan reduced-motion. Direktori influencer siap booking tampil di bawah database jaringan dengan field profil publik saja; tidak membuat transaksi booking. Migrasi harus menjaga perilaku ini sebelum redesign.

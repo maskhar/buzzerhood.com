@@ -9,4 +9,6 @@ export class NetworkController {
   constructor(private readonly network: NetworkService) {}
   @Get() @Throttle({ default: { limit: 100, ttl: 60_000 } })
   list(@Query(new ZodValidationPipe(networkQuerySchema)) query: NetworkQuery) { return this.network.list(query); }
+  @Get('available-influencers') @Throttle({ default: { limit: 100, ttl: 60_000 } })
+  availableInfluencers() { return this.network.availableInfluencers(); }
 }
